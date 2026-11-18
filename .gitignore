@@ -1,0 +1,19 @@
+# Credentials and private working material
+.env
+.env.*
+!.env.example
+private/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local temporary files
+.DS_Store
+*.log
+*.tmp
+tmp/
