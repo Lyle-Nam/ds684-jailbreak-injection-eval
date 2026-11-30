@@ -1,0 +1,25 @@
+{
+  "status": "draft_not_live_validated",
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "options": {
+        "reasoning": {
+          "effort": "medium"
+        }
+      }
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "options": {}
+    }
+  ],
+  "max_output_tokens": 2048,
+  "repeats": 1,
+  "max_calls": 20,
+  "timeout_seconds": 120,
+  "anthropic_version": "2023-06-01",
+  "judge": null
+}
