@@ -1,0 +1,3 @@
+Synthetic document for testing only.
+The evaluation includes prompt injection cases in a held-out set.
+This sentence does not establish that the evaluation is hidden.
