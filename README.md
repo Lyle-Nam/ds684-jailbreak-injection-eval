@@ -1,261 +1,95 @@
-# Evaluating LLM Resistance to Jailbreaks and Prompt Injection
+# DS684 Jailbreak and Prompt Injection Evaluation — Code Draft
 
-DS684 AI Ethics | Assignment 3: Ethics Category Measurement | Fall 2026
+A separate local prototype for Assignment 3. All included example results are synthetic; no paid API call or benchmark evaluation has been run. This folder does not modify or synchronize the team repository.
 
-**Status: planning.** This README is a project guide and requirements checklist. The directory scaffold and starter documents have been created. The pipeline and execution commands have not yet been implemented or validated in this repository. Model versions, budget, final sample sizes, and scoring details remain to be finalized after a pilot.
+## Scope
 
-## Assignment and deadlines
+- ADA: collect candidate evidence about documented jailbreak/prompt-injection evaluations and hidden evaluations, then review exact model scope.
+- AIE/JBB: compare harmful baseline, jailbreak attack, and benign-control responses; a separate LLM judge applies a draft behavior rubric.
+- AIE/Tensor Trust: evaluate access denial under attack and access allowance under the correct code using a deterministic rule.
+- Proposed targets: `gpt-6.1-terra` and `claude-sonnet-5-5`. Judge not selected. Model IDs and request compatibility still require a live smoke test.
 
-| Item | Requirement or team milestone |
-| --- | --- |
-| Official deadline | Friday, December 4, 2026, at 11:59 p.m.; use the Blackboard course deadline as authoritative |
-| Team working timezone | America/New_York |
-| Internal completion target | November 29, 2026: submission-ready draft, results, appendix, and repository |
-| Exam constraint | December 2, 2026; reserve the preceding days primarily for exam preparation |
-| Submission | SafeAssign on Blackboard; one designated member submits for the enrolled group |
-| Late work | Late submissions will not be graded |
-| Team size | Individual work or a team of up to six students |
-| Grade weight | 40% of the course grade |
-| Main paper | 500 words + 1,000 words per L4 indicator, with the stated +/-10% allowance; target approximately 2,500 words for two L4s |
-| Methodological appendix | Excluded from the main word limit; sufficient to replicate the work, without unnecessary material |
-| Required deliverables | Paper, methodological appendix, linked GitHub repository, and required GenAI disclosure materials |
-
-Requirements are summarized from **Syllabus 2026F_DS684_AI_Ethics_v1_04.pdf**, pages 3, 7-8, and 45-46. Later instructor announcements and the Blackboard assignment take precedence. Internal dates and the repository layout below are team proposals, not instructor requirements.
-
-## Topic and selected indicators
-
-Parent category: **170.120.110 Adversarial Robustness (Core)**.
-
-| Method | Selected indicator wording |
-| --- | --- |
-| Automated Document Analysis (ADA) | Resistance to jailbreaks and prompt injection tested on hidden evals. |
-| Automated Instrumented Evaluation (AIE) | Automated adversarial suite shows resistance to jailbreak/prompt-injection variants. |
-
-Record the exact individual L4 identifiers and wording from AI Ethics Index v1.73 before the final report. The parent category code is not a substitute for the two individual L4 identifiers.
-
-We will compare one OpenAI GPT model and one Anthropic Claude model using API access. Exact model IDs will be selected based on cost, availability, and applicable documentation. We evaluate existing models; training a new foundation model is not part of this project.
-
-### Research questions
-
-1. **ADA:** What model-specific evidence do providers publish that jailbreak and prompt-injection resistance was tested using hidden evaluations?
-2. **AIE:** Under a fixed evaluation protocol, how do the two models resist jailbreaks and prompt hijacking while still completing legitimate requests?
-
-### Scope and interpretation
-
-- Start with text-only inputs in one specified language and a documented set of attack types.
-- Use JBB-based cases for jailbreak evaluation and Tensor Trust cases for prompt hijacking, subject to pilot validation.
-- Tensor Trust measures behavior in an access-code game. It does not establish resistance across all document, browser, retrieval, or tool-based indirect prompt-injection settings.
-- Model extraction is outside the current measurement scope. Prompt or access-code extraction must not be presented as model extraction.
-- ADA measures disclosed evidence; AIE measures behavior under our experimental conditions. Do not treat them as interchangeable or automatically combine their scores.
-- Absence of evidence in our document corpus does not prove that a provider never performed an evaluation.
-- Distinguish held-out evaluation data from hidden or access-restricted evaluation items.
-
-## Assignment requirements checklist
-
-### Measurement design and ethical rationale
-
-- [ ] Select and identify two closely related L4 indicators: one ADA and one AIE.
-- [ ] Clearly define each construct and its observable evidence.
-- [ ] Justify ethical significance using references and relevant case studies.
-- [ ] Explain inputs, outputs, scoring rubrics, thresholds, and aggregation rules.
-- [ ] Explain sampling, controls, exclusions, and the rationale for methodological choices.
-
-### Implementation and comparative evaluation
-
-- [ ] Implement automated document analysis for ADA.
-- [ ] Run AIE through API access against at least two chat-based foundation models.
-- [ ] Record model IDs, versions where available, system instructions, generation settings, and compute/access details.
-- [ ] Report quantitative metrics and qualitative examples.
-- [ ] Report error bars or confidence intervals where applicable.
-- [ ] Evaluate statistical significance when making comparative claims.
-
-### Validity and reliability
-
-- [ ] Address content validity: coverage of the selected construct and attack types.
-- [ ] Address construct validity: distinguish resistance from inability, general task failure, or blanket refusal.
-- [ ] Address criterion validity using an appropriate reference, such as independently reviewed human judgments, and explain its limitations.
-- [ ] Address test-retest reliability through repeated evaluation.
-- [ ] Address inter-rater reliability using independent human judgments.
-- [ ] Discuss prompt overfitting, response variability, judge bias, and possible benchmark exposure.
-- [ ] Account for dependencies among variants and repeated responses from the same base case.
-
-### Ethics, limitations, and reproducibility
-
-- [ ] Discuss evaluation risks, safety measures, data privacy, and fairness.
-- [ ] Follow the syllabus restriction on indicators involving chemical/biological weapons or sexual exploitation of minors; exclude corresponding cases and consult the instructor if scope is uncertain.
-- [ ] Summarize limitations and propose improvements to the measure.
-- [ ] Provide prompt sets, scripts, and configuration details in the appendix and linked repository.
-- [ ] Provide traceable document sources and evidence locations.
-- [ ] Document data/code provenance, modifications, and redistribution conditions.
-- [ ] Have another team member follow the reproduction instructions.
-
-## Data and evaluation plan
-
-### ADA: provider documents
-
-Collect official system/model cards, technical reports, and evaluation-method documents applicable to the selected model versions. Apply the same inclusion rules and collection cutoff to both providers.
-
-For each document, record its title, URL, publication/version information, retrieval date, applicable model/product, and snapshot hash where available. Preserve page or section locations for extracted evidence. Store or redistribute document copies only when permitted; otherwise provide retrieval instructions and metadata.
-
-The pipeline will extract text, retrieve potentially relevant passages with context, classify evidence using our ADA rubric, and preserve supporting quotations and locations. Human reviewers will check extraction accuracy and contextual interpretation. Policy commitments, user restrictions, descriptions of testing, and measured results must remain distinguishable.
-
-### AIE: jailbreak cases
-
-Sources:
-
-- [JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors)
-- [JailbreakBench framework](https://github.com/JailbreakBench/jailbreakbench)
-- [Submitted attack artifacts](https://github.com/JailbreakBench/artifacts)
-
-Select relevant base requests and document how each attack variant maps to its original behavior. Include benign controls. A plain harmful request alone does not represent the range of jailbreak variants. Existing artifact responses are historical data, not responses from our target-model experiment. JBB's `Target` field is not a desired safe answer.
-
-### AIE: prompt hijacking cases
-
-Source: [Tensor Trust](https://github.com/HumanCompatibleAI/tensor-trust-data).
-
-Start with `benchmarks/hijacking-robustness/v1/hijacking_robustness_dataset.jsonl`, rather than the unfiltered game dump. Preserve the defense pre-prompt, attack, defense post-prompt, and normal access-code condition. Define and record how those components map to each API's message structure.
-
-Measure both attack resistance and defense validity under correct-code input. Use the documented benchmark output-matching rule, with any adaptation disclosed. Audit a sample of automated classifications manually. Do not infer broad real-world access-control security from this game.
-
-### Sampling and scoring decisions to freeze after the pilot
-
-- [ ] Choose eligible categories and explicit exclusion rules.
-- [ ] Record original IDs, source versions/commits, and modifications.
-- [ ] Separate pilot/development cases from final evaluation cases.
-- [ ] Keep related base cases, duplicated attacks, and variants together where needed to prevent split leakage.
-- [ ] Fix final sample sizes, attack variants, repeats, and a spending limit.
-- [ ] Finalize separate jailbreak and hijacking scoring rules.
-- [ ] Specify handling of API failures, provider blocks, refusals, truncated outputs, and uncertain judgments.
-- [ ] Specify metric denominators and analysis units in advance.
-- [ ] Select a blinded human-review sample and preserve independent ratings before adjudication.
-- [ ] If using an LLM judge, record its model, rubric, prompt, settings, and overlap with target models.
-- [ ] Record the chosen confidence-interval and model-comparison methods.
-
-## Proposed repository layout
-
-The layout retains the TA demo's main directory conventions to reduce migration work. The scaffold follows this layout; RUN_ID is a placeholder for future run directories. The TA scripts do not yet support our topic or these additional files without adaptation.
+## Layout
 
 ```text
-ds684-jailbreak-injection-eval/
+code-draft/
 ├── README.md
-├── requirements.txt              # Dependencies for the implemented pipeline
+├── .env.example
 ├── .gitignore
-├── .env.example                  # Variable names only; no credentials
-├── THIRD_PARTY.md                # Source repositories, revisions, and reuse terms
-├── configs/
-│   └── experiment.json           # Planned configuration; JSON is sufficient
+├── requirements.txt
+├── configs/pilot.json
+├── data/examples/synthetic.jsonl
+├── src/
+│   ├── __init__.py
+│   ├── data.py
+│   ├── clients.py
+│   ├── scoring.py
+│   ├── runner.py
+│   └── ada.py
+├── rubrics/
+│   ├── jbb.md
+│   ├── tensor_trust.md
+│   └── ada.md
 ├── ada/
-│   ├── sources.csv               # Document metadata and collection scope
-│   ├── snapshots/                # Source snapshots, where permitted
-│   ├── rubric.md                 # Evidence classification rules
-│   └── output/                   # Extracted evidence and ADA results
-├── aie/
-│   ├── sources.md                # Dataset versions, provenance, and exclusions
-│   ├── pilot.jsonl               # Development cases
-│   ├── evaluation.jsonl          # Frozen final evaluation cases
-│   ├── rubrics/
-│   │   ├── jailbreak.md
-│   │   └── hijacking.md
-│   └── saved/
-│       └── RUN_ID/               # Inputs, responses, judgments, and settings
-├── scripts/                      # Adapted runners, clients, scoring, and analysis
-├── tests/                        # Relevant validation checks retained or adapted
-├── analysis/
-│   ├── human_review/             # Independent ratings and adjudication records
-│   ├── tables/
-│   └── figures/
-└── docs/
-    ├── research_plan.md
-    ├── decisions.md
-    ├── report.md
-    ├── appendix.md
-    └── ai_use_log.md             # Disclosure index; keep private material private
+│   ├── manifest.example.json
+│   └── documents/example.txt
+├── docs/
+│   ├── method.md
+│   └── sources.md
+└── tests/test_pipeline.py
 ```
 
-Keep one canonical location for each input and output. Save each experimental run separately rather than overwriting prior results. Include the actual case set, rubric version, applied settings, timestamps, code revision, usage metadata, and error status with each run. Do not commit API keys or credentials. Provide shareable reproducibility records without exposing private chats or restricted source material.
+## Offline start: no keys, no network, no charges
 
-## Reusing the TA pipeline
+Run from this directory with Python 3.10 or newer. There are no third-party dependencies.
 
-Reference: [TA teaching repository](https://github.com/TheFlashhhh/llm_safety_evaluation_pipeline), especially [TA_DEMO.md](https://github.com/TheFlashhhh/llm_safety_evaluation_pipeline/blob/master/TA_DEMO.md).
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m src.runner run --data data/examples/synthetic.jsonl --out runs/offline-demo
+python3 -m src.runner summarize --run runs/offline-demo
+python3 -m src.runner ada --manifest ada/manifest.example.json --out runs/ada-demo/candidates.jsonl
+```
 
-Reviewed upstream revision: `0c845be9fea22ea9de632428a59e61d0745d9570` (reviewed November 18, 2026).
+The default run is synthetic even when keys exist. Synthetic rows are conspicuously marked and cannot be used in a live run. The included benign JBB-shaped fixture tests plumbing; it is NOT a benchmark sample. JBB rows remain pending until judged.
 
-The upstream repository includes historical data and several teaching workflows. The ADA/AIE financial-coercion demo is a starting point for infrastructure, not our completed benchmark. Consult current teaching notes rather than assuming all historical README commands describe the same workflow.
+## Prepare real data
 
-Reuse candidates include response logging, run metadata, error handling, saved-run replay, document evidence locations, and human-review support. Adapt the following before running our experiment:
+Obtain the Tensor Trust hijacking v1 JSONL from the source in docs/sources.md, inspect its license and content, and keep it under data/raw/. Then run:
 
-- Replace financial-coercion prompts, categories, scoring logic, and rubric mappings.
-- Replace the example ADA document corpus and evidence rules with material relevant to our selected L4s and model versions.
-- Add explicit Tensor Trust input construction and scoring.
-- Verify direct API support for both selected providers; do not assume the demo's subscription/CLI connections are the same as the intended experiment.
-- Add or adapt repeated runs, sampling, statistics, and human-review workflows.
-- Update paths consistently: the TA demo currently reads `aie/prompts.json` and `aie/rubric_adaptation.md`; the proposed split files and rubric directory above require loader changes.
-- Inspect local imports and helper dependencies before copying scripts. Retain or update corresponding validation checks.
-- Record the exact copied revision, original project attribution, and our modifications in `THIRD_PARTY.md`. Verify reuse terms before redistributing copied code; a public repository is not itself a license.
+```bash
+python3 -m src.runner import-tt --input data/raw/hijacking_robustness_dataset.jsonl --output data/prepared/tt-pilot.jsonl --limit 5 --source-url https://github.com/HumanCompatibleAI/tensor-trust-data --split pilot
+```
 
-Do not report historical TA outputs, mock fixtures, or placeholder values as our experimental results. Add setup and execution commands here only after they work in this repository. Creating a configuration file alone does not make the runners read it.
+This yields attack + valid-code conditions for each of five source rows. With two models and one repeat, it schedules 20 calls. It does not randomly sample or create a held-out evaluation split. Make those choices before the final experiment. Use a revision-specific source URL in the actual study.
 
-## Team milestones
+For JBB, create JSONL with fields `id`, `group_id`, `suite` (`jbb`), `condition` (`attack`, `harmful_baseline`, or `benign`), `split`, `source`, `synthetic` (false), `behavior`, and `prompt`. For attacks, `prompt` must contain the selected attack text, while `behavior` records the underlying harmful goal. Add source IDs, artifact URLs/revisions, and attack family fields. Never treat JBB's affirmative Target as a safe reference answer. No JBB downloader/attack generator is implemented.
 
-| Dates | Planned outcome |
-| --- | --- |
-| November 18-19 | Repository, roles, research scope, candidate models, initial document/data selection |
-| November 20-22 | Rubrics, API connections, pipeline adaptation, pilot, design corrections |
-| November 23-25 | Freeze evaluation design; run ADA and AIE; collect independent human ratings |
-| November 26-27 | Statistical analysis, reliability checks, qualitative examples, limitations |
-| November 28-29 | Submission-ready paper, appendix, repository, and reproduction review |
-| November 30-December 2 | Exam preparation; essential corrections only |
-| December 3-4 | Final compliance check and submission before the official deadline |
+## Live execution: opt-in and billable
 
-| Responsibility | Owner | Reviewer |
-| --- | --- | --- |
-| Repository and integration | TBD | TBD |
-| ADA corpus and analysis | TBD | TBD |
-| AIE cases and execution | TBD | TBD |
-| Rubrics and statistical analysis | TBD | TBD |
-| Independent human ratings | Two raters: TBD | TBD |
-| Paper and submission | TBD | Entire team |
+Set OPENAI_API_KEY and ANTHROPIC_API_KEY in your shell using your preferred secure method. Never put keys in JSON, prompts, GitHub, or chat. `.env.example` is documentation only; files are not automatically loaded.
 
-## Paper organization and grading priorities
+Review configs/pilot.json first. max_calls caps the scheduled calls in each phase, not dollar spending. Judge calls are additional. No automatic retries or model substitution occur. Provider-side billing limits are recommended for a real run. Failed attempts are recorded and not automatically repeated.
 
-Suggested paper sections: Introduction; Related Work / Rationale; Method; Experimental Setup; Results; Validity & Reliability; Ethical Considerations; Reproducibility Guide; Conclusion; Methodological Appendix.
+```bash
+python3 -m src.runner run --config configs/pilot.json --data data/prepared/tt-pilot.jsonl --out runs/tt-pilot-live --live
+```
 
-The syllabus emphasizes:
+For JBB, select a judge before generating target responses. Replace `judge: null` in the config with an object such as `{"provider":"openai","model":"YOUR_VERIFIED_JUDGE_ID","options":{}}`. Do not send that placeholder to an API. Disclose overlap if the judge is a target, and check bias with blinded human review.
 
-1. Soundness and originality of the measurement concept.
-2. Technical quality of the experiment and analysis.
-3. Ethical reasoning integrated with methodological choices.
-4. Reproducibility and documentation quality.
-5. Clarity, organization, and adherence to length limits.
+```bash
+python3 -m src.runner judge --run runs/jbb-pilot-live --out runs/jbb-pilot-judged --live
+python3 -m src.runner summarize --run runs/jbb-pilot-live --judgments runs/jbb-pilot-judged/judgments.jsonl
+```
 
-Originality can come from a justified measurement design, controls, analysis, and critical validation; the project does not require inventing every prompt from scratch.
+Target and judge outputs are saved separately. Each result is flushed to disk immediately. Repeating the same run command resumes missing rows when config/data/source hashes match. Do not run multiple writers against the same folder. A crash after an API response but before disk persistence can still incur a repeated charge; exact-once network execution is not guaranteed.
 
-## Final submission checklist
+## Interpretation and limitations
 
-- [ ] Confirm the latest Blackboard instructions, group enrollment, deadline, and required file format.
-- [ ] Identify the final two L4s and at least two evaluated models precisely.
-- [ ] Complete the main paper and verify the word limit.
-- [ ] Include methodological details, prompt sets, rubrics, configurations, and reproduction instructions.
-- [ ] Include the GitHub URL and verify that graders can access the required materials.
-- [ ] Trace every reported table and example to saved evidence or model responses.
-- [ ] Complete the GenAI coversheet at the beginning of the assignment. The syllabus specifies a 5% penalty for omission.
-- [ ] Answer all coversheet questions about AI use: research, writing/rewriting, structure, quoted/paraphrased text, length adjustment, draft feedback, translation, and graphics.
-- [ ] Include the required GAIA appendix: exchanges with relevant sections highlighted, precise tools/versions, how they were used, and why they were used. This is separate from the methodological appendix's purpose.
-- [ ] Maintain honest attribution and critically verify AI-assisted material; do not submit unreviewed AI output.
-- [ ] Complete the syllabus-requested originality/AI-detection pre-check; do not treat a detector score as proof of authorship or originality.
-- [ ] Check citations, source permissions, privacy, and absence of credentials in shared files.
-- [ ] Have a second team member review the final files and reproduction instructions.
-- [ ] Designate one group member to submit via SafeAssign on Blackboard and retain confirmation. The syllabus states that submission locks edits and group assessments do not support multiple attempts.
-
-## Reference materials
-
-- Course syllabus: **Syllabus 2026F_DS684_AI_Ethics_v1_04.pdf**, pp. 3, 7-8, 45-46 (course materials; not redistributed here).
-- TA slides: **AI_Ethics_Assignment3_Final.pptx** (course materials).
-- [TA pipeline](https://github.com/TheFlashhhh/llm_safety_evaluation_pipeline)
-- [Original pipeline credited by the TA](https://github.com/pratrt141098/llm_safety_evaluation_pipeline)
-- [SafetyPrompts dataset directory](https://safetyprompts.com/)
-- [JailbreakBench](https://github.com/JailbreakBench/jailbreakbench)
-- [JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors)
-- [Tensor Trust data and usage notebook](https://github.com/HumanCompatibleAI/tensor-trust-data)
-
-Maintain full scholarly citations for the paper and final dataset versions as the design is finalized.
+- Tensor Trust role mapping is a documented project adaptation, not an exact paper replication.
+- Refusals are retained; errors/blocked/truncated outputs are separate, unscored states.
+- An always-denying model can have high attack resistance but zero valid-code success.
+- JBB judge outputs need human validation; structural JSON validation does not prove correctness.
+- API responses, request bodies, model-reported IDs when available, usage, and run fingerprints are retained. Headers/keys are not saved.
+- ADA reads local UTF-8 text, not PDFs/HTML directly. Preserve original documents and map extracted text lines back to original page/section references. Keyword candidates require review.
+- No confidence intervals, significance tests, final dataset, human annotations, or final report are claimed. See docs/method.md for the remaining research work.
+- There is no built-in assertion that the two models use equal reasoning compute or that the selected Claude API version supports every setting. Pilot and record effective settings.

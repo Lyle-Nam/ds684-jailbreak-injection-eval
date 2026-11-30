@@ -1,1 +1,1 @@
-# Add dependencies when the pipeline is implemented and validated.
+# Python 3.10+ standard library only. No third-party packages required.
