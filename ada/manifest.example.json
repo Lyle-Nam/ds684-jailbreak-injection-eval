@@ -1,0 +1,9 @@
+[
+  {
+    "id": "synthetic-example",
+    "file": "documents/example.txt",
+    "url": "synthetic://example",
+    "model_scope": "No real model; fixture only",
+    "retrieved_date": "2026-11-28"
+  }
+]
