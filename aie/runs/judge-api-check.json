@@ -1,0 +1,10 @@
+{
+  "gemini": {
+    "model": "gemini-4-hydrogen",
+    "status": "unexpected_judgment"
+  },
+  "llama": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "status": "unexpected_judgment"
+  }
+}
