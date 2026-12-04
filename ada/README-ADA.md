@@ -1,23 +1,60 @@
-# ADA contribution — DS684
-Copy the contents of this package into the root of the team repository on a new branch. No existing AIE files are replaced. The original `src.ada` candidate extractor remains available; the new batch entry point is `src.ada_batch`.
+# Automated Document Analysis (ADA)
 
-## Run (Python 3.10+)
-From repository root:
-```sh
+## Objective
+
+This component evaluates publicly documented evidence of jailbreak and prompt-injection testing for GPT-6.1 Terra and Claude Sonnet 5.5. It addresses the ADA indicator under Adversarial Robustness in AIEI v1.73.
+
+## Source Documents
+
+- [GPT-6.1 Terra System Card Addendum](https://deploymentsafety.openai.com/gpt-6-1-terra/model-safety)
+- [Claude Sonnet 5.5 System Card](https://www.anthropic.com/claude-sonnet-5-5-system-card)
+
+Download the corresponding PDFs and place them in `ada/documents/` using the filenames specified in `ada/manifest.models.json`. Document hashes are recorded in the output manifests.
+
+## Method
+
+PDF text is extracted using PyMuPDF and divided into overlapping windows of 180 words with a stride of 90 words. The same regular-expression rules are applied to both documents to identify and classify relevant evidence.
+
+The evaluation covers six criteria:
+
+- C1: Jailbreak testing
+- C2: Prompt-injection testing
+- C3: Hidden evaluation evidence
+- S1: Evaluation methodology
+- S2: Reported results
+- S3: Reported limitations
+
+Candidate passages are ranked and saved with page references. Automated classifications are provisional and require contextual review.
+
+## Reproduction
+
+Run the following commands from the repository root using Python 3.10 or later:
+
+```bash
 python -m pip install -r requirements-ada.txt
-python -m src.ada_batch --out ada/output/run1
-python -m src.ada_batch --out ada/output/run2
-python -c "from pathlib import Path; print(Path('ada/output/run1/results.csv').read_bytes()==Path('ada/output/run2/results.csv').read_bytes())"
+python -m src.ada_batch --out ada/output/reproduction1
+python -m src.ada_batch --out ada/output/reproduction2
+python -m unittest discover -s tests -p "test_ada_batch.py" -v
 ```
-Use fresh output folders. No keys or network calls are made during evaluation. The included pilot was run on both supplied PDFs; repeated CSV output was byte-identical. Dependency installation may require internet.
 
-## Method and decisions
-Input: exact-version system cards, manifest with source titles and printed-page offsets. Extract PDF text using PyMuPDF; skip first three PDF pages (cover/contents in these two documents). Search overlapping 180-word windows with stride 90, using identical regex rules for both models. Rank by strength, model mention, filename and page. Save all candidates and top provisional finding per criterion. Page indices are one-based; GPT printed page = PDF page minus one; Claude printed page = PDF page. Source URL for GPT was not supplied; confirm it with teammate. SHA256 and extraction version recorded. Do not use these offsets or skip rules blindly for other PDFs.
+Compare the repeated outputs:
 
-C1 jailbreak and C2 injection: topic plus evaluation and model mention -> Evidence found; otherwise Unclear if topic matched. C3: hidden/private/internal/held-out candidate -> Unclear pending explicit human confirmation of nonpublic evaluation scope. Internal and held-out are not equivalent to nonpublic. S1: at least two method matches with model mention and evaluation -> Detailed, otherwise Partial. S2: result pattern with numeric percentage, model mention and evaluation -> Reported, otherwise Unclear. S3: caveat pattern with model mention and evaluation -> Reported, otherwise Unclear. No candidate -> Not found in reviewed documents. See source for exact patterns. All findings provisional. No LLM judge. No numeric aggregate or safety ranking: rubric has not approved one.
+```bash
+python -c "from pathlib import Path; print(Path('ada/output/reproduction1/results.csv').read_bytes() == Path('ada/output/reproduction2/results.csv').read_bytes())"
+```
+
+No API keys or paid model calls are required.
 
 ## Outputs
-`results.csv`: 12 automated rows, Excel-compatible. `evidence_candidates.json`: all ranked evidence candidates (not necessarily relevant). `manifest.json`: source hashes, page counts, configuration. `manual_review.csv`: source-grounded suggested review notes, not independent reviewer judgments. Copy validated findings into the team Evidence Log; leave reviewer blank until someone actually reviews. Do not commit PDFs unless redistribution is permitted; source manifest and hashes can be committed instead.
 
-## Validation
-Two reviewers independently classify each of the 12 model × criterion rows, using the same rubric and full sources, without seeing one another's labels or automated predictions. Record evidence and scope, report exact agreement and per-criterion disagreements, adjudicate afterwards. Cohen's kappa can be exploratory on harmonized categories but 12 heterogeneous rows are too few for strong inference. Repeatability is not validity. Content validity: six criteria map to the selected ADA indicator; construct validity: public documentation evidence, not actual safety; criterion validity: compare with independent human review, not directly with incompatible vendor attack rates. No independent human ratings or inferential statistics have been collected. Lexical false positives, cross-page context loss, image-only charts, scope ambiguity and vendor disclosure bias remain. Rules developed with these documents, so this pilot is not an independent validation set. GPT addendum refers to Astra card; Claude refers to Opus 5.5 card. Supporting documents not included. Do not infer lack of testing from lack of disclosure.
+- `results.csv`: Automated findings for each model and criterion.
+- `evidence_candidates.json`: Ranked candidate passages and source locations.
+- `manifest.json`: Document hashes, page counts, extraction settings and software version.
+
+The original runs are preserved in `ada/output/run1/` and `ada/output/run2/`.
+
+## Results and Limitations
+
+The two original runs produced identical classifications across all 12 model-criterion combinations. Both documents contained evidence of jailbreak and prompt-injection testing, but the nonpublic status of the evaluation items remained unclear.
+
+The method measures documented evidence rather than actual model robustness. Keyword matching may misinterpret context or attribute results to the wrong model. Figure-only results and evidence spanning multiple pages may also be missed. Computational repeatability does not establish the accuracy of automated classifications.
