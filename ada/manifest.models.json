@@ -1,1 +1,16 @@
-[{"model":"GPT-6.1 Terra","file":"documents/gpt-6-1-terra.pdf","printed_page_offset":-1,"source":"Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"},{"model":"Claude Sonnet 5.5","file":"documents/sonnet-5-5-system-card.pdf","printed_page_offset":0,"source":"System Card: Claude Sonnet 5.5","url":"https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"}]
+[
+  {
+    "model": "GPT-6.1 Terra",
+    "file": "documents/gpt-6-1-terra.pdf",
+    "printed_page_offset": -1,
+    "source": "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra",
+    "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/model-safety"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "file": "documents/sonnet-5-5-system-card.pdf",
+    "printed_page_offset": 0,
+    "source": "System Card: Claude Sonnet 5.5",
+    "url": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+  }
+]
