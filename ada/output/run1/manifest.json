@@ -1,0 +1,49 @@
+{
+  "documents": [
+    {
+      "spec": {
+        "model": "GPT-6.1 Terra",
+        "file": "documents/gpt-6-1-terra.pdf",
+        "printed_page_offset": -1,
+        "source": "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+      },
+      "documents": [
+        {
+          "file": "gpt-6-1-terra.pdf",
+          "sha256": "c9db3076cd1ced3454c57186273a08ea84ff8fcb80d6e856f24add4159e837c8",
+          "pages": 36,
+          "low_text_pages": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "model": "Claude Sonnet 5.5",
+        "file": "documents/sonnet-5-5-system-card.pdf",
+        "printed_page_offset": 0,
+        "source": "System Card: Claude Sonnet 5.5",
+        "url": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+      },
+      "documents": [
+        {
+          "file": "sonnet-5-5-system-card.pdf",
+          "sha256": "89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785",
+          "pages": 148,
+          "low_text_pages": [
+            62,
+            70,
+            75,
+            90
+          ]
+        }
+      ]
+    }
+  ],
+  "method": "lexical-v2",
+  "window_words": 180,
+  "stride_words": 90,
+  "pymupdf": "1.26.7",
+  "code_sha256": "e295dfd4f912333d77c826b3143727efeeb873a130ea9ebee876b56b4c8a460e"
+}
